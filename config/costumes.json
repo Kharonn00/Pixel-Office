@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "exactSkills": {
+    "frontend-design": {
+      "hat": "beret",
+      "outfit": "smock",
+      "prop": "paintbrush",
+      "badgeColor": "#E85A4F",
+      "label": "Frontend"
+    },
+    "systematic-debugging": {
+      "hat": "goggles",
+      "outfit": "labcoat",
+      "prop": "magnifying_glass",
+      "badgeColor": "#F2A93B",
+      "label": "Debugger"
+    },
+    "test-driven-development": {
+      "hat": "visor",
+      "outfit": "vest",
+      "prop": "clipboard",
+      "badgeColor": "#4DC591",
+      "label": "TDD"
+    },
+    "postgresql-table-design": {
+      "hat": "none",
+      "outfit": "hoodie",
+      "prop": "server",
+      "badgeColor": "#5B8DEF",
+      "label": "Postgres"
+    },
+    "sql-optimization-patterns": {
+      "hat": "none",
+      "outfit": "hoodie",
+      "prop": "server",
+      "badgeColor": "#5B8DEF",
+      "label": "SQL"
+    },
+    "security-and-hardening": {
+      "hat": "helmet",
+      "outfit": "suit",
+      "prop": "shield",
+      "badgeColor": "#A78BFA",
+      "label": "Security"
+    },
+    "agent-browser": {
+      "hat": "cap",
+      "outfit": "jacket",
+      "prop": "compass",
+      "badgeColor": "#38BDF8",
+      "label": "Browser"
+    },
+    "stripe-integration": {
+      "hat": "none",
+      "outfit": "vest",
+      "prop": "card",
+      "badgeColor": "#818CF8",
+      "label": "Payments"
+    },
+    "performance-optimization": {
+      "hat": "headband",
+      "outfit": "tracksuit",
+      "prop": "stopwatch",
+      "badgeColor": "#FB923C",
+      "label": "Perf"
+    },
+    "research": {
+      "hat": "glasses",
+      "outfit": "cardigan",
+      "prop": "books",
+      "badgeColor": "#34D399",
+      "label": "Research"
+    },
+    "office-manager": {
+      "hat": "none",
+      "outfit": "suit",
+      "prop": "clipboard",
+      "badgeColor": "#F2A93B",
+      "label": "Manager"
+    }
+  },
+  "roleKeywords": [
+    {
+      "keywords": ["frontend", "ui", "ux", "css", "stylist", "design", "canvas", "react"],
+      "hat": "beret",
+      "outfit": "smock",
+      "prop": "paintbrush",
+      "badgeColor": "#E85A4F",
+      "label": "Frontend"
+    },
+    {
+      "keywords": ["debug", "bug", "fix", "triage", "investigat", "crash"],
+      "hat": "goggles",
+      "outfit": "labcoat",
+      "prop": "magnifying_glass",
+      "badgeColor": "#F2A93B",
+      "label": "Debugger"
+    },
+    {
+      "keywords": ["test", "spec", "qa", "verif", "audit"],
+      "hat": "visor",
+      "outfit": "vest",
+      "prop": "clipboard",
+      "badgeColor": "#4DC591",
+      "label": "Tester"
+    },
+    {
+      "keywords": ["research", "explor", "doc", "survey", "read"],
+      "hat": "glasses",
+      "outfit": "cardigan",
+      "prop": "books",
+      "badgeColor": "#34D399",
+      "label": "Researcher"
+    },
+    {
+      "keywords": ["terminal", "shell", "devops", "build", "ci", "deploy", "infra"],
+      "hat": "hardhat",
+      "outfit": "vest",
+      "prop": "wrench",
+      "badgeColor": "#FBBF24",
+      "label": "DevOps"
+    },
+    {
+      "keywords": ["backend", "api", "server", "db", "sql", "database", "schema"],
+      "hat": "none",
+      "outfit": "hoodie",
+      "prop": "server",
+      "badgeColor": "#5B8DEF",
+      "label": "Backend"
+    },
+    {
+      "keywords": ["security", "auth", "hardening", "vuln"],
+      "hat": "helmet",
+      "outfit": "suit",
+      "prop": "shield",
+      "badgeColor": "#A78BFA",
+      "label": "Security"
+    }
+  ],
+  "toolProps": {
+    "read_file": { "prop": "books", "activityVerb": "Reading" },
+    "edit_file": { "prop": "wrench", "activityVerb": "Editing" },
+    "write_file": { "prop": "paintbrush", "activityVerb": "Writing" },
+    "run_command": { "prop": "terminal", "activityVerb": "Running" },
+    "search_web": { "prop": "compass", "activityVerb": "Searching" },
+    "invoke_subagent": { "prop": "clipboard", "activityVerb": "Delegating" },
+    "send_message": { "prop": "envelope", "activityVerb": "Messaging" },
+    "browser_": { "prop": "compass", "activityVerb": "Browsing" }
+  },
+  "extensionRoles": {
+    ".css": { "hat": "beret", "outfit": "smock", "prop": "paintbrush", "badgeColor": "#E85A4F", "label": "Styling" },
+    ".tsx": { "hat": "beret", "outfit": "smock", "prop": "paintbrush", "badgeColor": "#E85A4F", "label": "UI" },
+    ".html": { "hat": "beret", "outfit": "smock", "prop": "paintbrush", "badgeColor": "#E85A4F", "label": "Markup" },
+    ".sql": { "hat": "none", "outfit": "hoodie", "prop": "server", "badgeColor": "#5B8DEF", "label": "Database" },
+    ".py": { "hat": "none", "outfit": "hoodie", "prop": "terminal", "badgeColor": "#38BDF8", "label": "Python" },
+    ".ts": { "hat": "none", "outfit": "hoodie", "prop": "wrench", "badgeColor": "#5B8DEF", "label": "TypeScript" },
+    ".test.ts": { "hat": "visor", "outfit": "vest", "prop": "clipboard", "badgeColor": "#4DC591", "label": "Tests" },
+    ".md": { "hat": "glasses", "outfit": "cardigan", "prop": "books", "badgeColor": "#34D399", "label": "Docs" },
+    ".json": { "hat": "none", "outfit": "vest", "prop": "wrench", "badgeColor": "#94A3B8", "label": "Config" }
+  }
+}

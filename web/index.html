@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Office — Antigravity</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23252D3A'/%3E%3Crect x='2' y='2' width='12' height='5' fill='%23F2A93B'/%3E%3Crect x='2' y='9' width='12' height='5' fill='%234DC591'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="top-hud">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <h1>Pixel Office</h1>
+        <span id="conn-pill" class="conn-pill conn-offline">Connecting</span>
+      </div>
+
+      <nav id="floor-tabs" class="floor-tabs" aria-label="Office floors"></nav>
+
+      <div id="radar-strip" class="radar-strip" aria-live="polite">
+        <span class="radar-calm">All clear</span>
+      </div>
+
+      <div class="hud-actions">
+        <button
+          type="button"
+          id="demo-btn"
+          class="hud-btn"
+          popovertarget="demo-popover"
+        >
+          Demo
+        </button>
+        <div id="demo-popover" popover="auto" class="demo-popover">
+          <p class="popover-title">Simulate office activity</p>
+          <button type="button" class="popover-item" data-demo="spawn5">
+            Walk in 5 agents
+          </button>
+          <button type="button" class="popover-item" data-demo="spawn50">
+            Fill 50 agents across floors
+          </button>
+          <button type="button" class="popover-item" data-demo="trigger_loop">
+            Trigger loop alert
+          </button>
+          <button type="button" class="popover-item" data-demo="finish_one">
+            Finish one agent
+          </button>
+          <button type="button" class="popover-item danger-text" data-demo="clear">
+            Clear demo agents
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="afk-toggle"
+          class="hud-btn"
+          aria-pressed="false"
+        >
+          Step-Away: Off
+        </button>
+
+        <button
+          type="button"
+          id="sound-toggle"
+          class="hud-btn"
+          aria-pressed="true"
+        >
+          Sound: On
+        </button>
+
+        <button type="button" id="help-btn" class="hud-btn">Help</button>
+      </div>
+    </header>
+
+    <div class="workspace-shell">
+      <main class="canvas-stage">
+        <canvas id="office-canvas" aria-label="2D Pixel Office"></canvas>
+        <div class="canvas-overlay-controls">
+          <button type="button" id="reset-view-btn" class="hud-btn compact">
+            Reset view
+          </button>
+        </div>
+      </main>
+
+      <aside class="side-panel" aria-label="Office controls">
+        <div class="panel-tabs" role="tablist" aria-label="Side panel sections">
+          <button
+            type="button"
+            role="tab"
+            id="tab-manager"
+            aria-selected="true"
+            aria-controls="panel-manager"
+            class="panel-tab active"
+          >
+            Manager
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-inspector"
+            aria-selected="false"
+            aria-controls="panel-inspector"
+            class="panel-tab"
+          >
+            Inspector
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-commands"
+            aria-selected="false"
+            aria-controls="panel-commands"
+            class="panel-tab"
+          >
+            Commands
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-shifts"
+            aria-selected="false"
+            aria-controls="panel-shifts"
+            class="panel-tab"
+          >
+            Shift log
+          </button>
+        </div>
+
+        <section
+          id="panel-manager"
+          role="tabpanel"
+          aria-labelledby="tab-manager"
+          class="panel-body"
+        ></section>
+
+        <section
+          id="panel-inspector"
+          role="tabpanel"
+          aria-labelledby="tab-inspector"
+          class="panel-body"
+          hidden
+        ></section>
+
+        <section
+          id="panel-commands"
+          role="tabpanel"
+          aria-labelledby="tab-commands"
+          class="panel-body"
+          hidden
+        ></section>
+
+        <section
+          id="panel-shifts"
+          role="tabpanel"
+          aria-labelledby="tab-shifts"
+          class="panel-body"
+          hidden
+        ></section>
+      </aside>
+    </div>
+
+    <dialog id="add-project-dialog" class="studio-dialog" closedby="any">
+      <form method="dialog" id="add-project-form" class="dialog-form">
+        <div class="dialog-header">
+          <h2>Add project folder</h2>
+          <button
+            type="button"
+            id="close-project-dialog"
+            class="hud-btn compact"
+            aria-label="Close"
+          >
+            Close
+          </button>
+        </div>
+        <label for="project-path-input">Local folder path</label>
+        <input
+          id="project-path-input"
+          type="text"
+          placeholder="C:\Users\A2\Documents\python projects\Deadhook"
+          required
+        />
+        <p id="project-dialog-error" class="error-msg" hidden></p>
+        <div class="dialog-actions">
+          <button type="submit" class="primary-btn">Add folder</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="help-dialog" class="studio-dialog" closedby="any">
+      <div class="dialog-form">
+        <div class="dialog-header">
+          <h2>How Pixel Office works</h2>
+          <button
+            type="button"
+            id="close-help-dialog"
+            class="hud-btn compact"
+            aria-label="Close"
+          >
+            Close
+          </button>
+        </div>
+        <ul class="help-list">
+          <li>
+            <strong>Manager chat:</strong> Pick a project, model, thinking
+            effort, and permission mode, then send prompts using your live
+            Antigravity quota.
+          </li>
+          <li>
+            <strong>Live walk-ins:</strong> Subagents spawned by the Manager and
+            standalone <code>agy</code> terminal sessions walk into their
+            project suite automatically.
+          </li>
+          <li>
+            <strong>Warn-only anti-loop:</strong> Spinning agents show sweat
+            drops (amber) or dizzy stars + flaming trashcan (red). Click any
+            agent or radar pill to Whisper, Ask Me Next, or Hard Stop.
+          </li>
+          <li>
+            <strong>Step-Away (AFK):</strong> Off by default. Turn it on when
+            leaving your desk to auto-nudge at 4 identical errors and hard-stop
+            at 10.
+          </li>
+        </ul>
+      </div>
+    </dialog>
+
+    <div id="hud-toast" class="hud-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

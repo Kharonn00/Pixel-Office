@@ -1,0 +1,33 @@
+{
+  "name": "pixel-office",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Cute 2D top-down pixel office harness for Google Antigravity",
+  "bin": {
+    "pixel-office": "./bin/pixel-office.mjs"
+  },
+  "scripts": {
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:web": "vite build",
+    "build": "npm run build:server && npm run build:web",
+    "start": "node bin/pixel-office.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate-plugin": "agy plugin validate --strict .",
+    "register-plugin": "node bin/register-plugin.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
